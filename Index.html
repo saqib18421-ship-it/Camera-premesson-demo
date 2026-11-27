@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Camera Access Demo</title>
+
+<style>
+body {
+    background: #101827;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 25px;
+}
+
+.container {
+    max-width: 450px;
+    margin: auto;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+button {
+    padding: 13px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #00c853;
+    color: white;
+    font-size: 16px;
+}
+
+video {
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+    background: black;
+}
+
+#status {
+    color: #00e676;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Camera Access Demo</h2>
+
+<p>
+This website requests permission to use your camera.
+Your video is displayed locally and is not uploaded.
+</p>
+
+<button onclick="startCamera()">
+Allow Camera
+</button>
+
+<button onclick="stopCamera()">
+Stop Camera
+</button>
+
+<video id="video" autoplay playsinline></video>
+
+<p id="status">Camera is currently OFF</p>
+
+</div>
+
+<script>
+
+let cameraStream = null;
+
+async function startCamera() {
+
+    try {
+
+        cameraStream =
+        await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+        });
+
+        document.getElementById("video").srcObject =
+        cameraStream;
+
+        document.getElementById("status").innerText =
+        "Camera is ON";
+
+    }
+
+    catch(error) {
+
+        document.getElementById("status").innerText =
+        "Camera permission denied or unavailable";
+
+    }
+
+}
+
+function stopCamera() {
+
+    if(cameraStream) {
+
+        cameraStream.getTracks().forEach(track => {
+            track.stop();
+        });
+
+        cameraStream = null;
+
+        document.getElementById("video").srcObject = null;
+
+        document.getElementById("status").innerText =
+        "Camera is OFF";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
